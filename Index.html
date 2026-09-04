@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folderku - Dinas Pendidikan Dan Kebudayaan Kab. Jombang</title>
+  
+  <!-- Tailwind CSS & FontAwesome Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .bg-custom-gradient {
+      background: linear-gradient(135deg, #83a4d4 0%, #b6fbff 100%);
+    }
+    .text-gradient-custom {
+      background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tab-transition {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    /* Custom Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased h-screen flex flex-col justify-between overflow-hidden">
+
+  <!-- HEADER APLIKASI -->
+  <header class="bg-custom-gradient text-slate-900 p-3.5 shadow-md flex justify-between items-center z-20 shrink-0">
+    <div class="flex items-center space-x-2.5">
+      <div class="bg-white/70 p-1 rounded-xl backdrop-blur-md shadow-sm flex items-center justify-center w-9 h-9 border border-white/50 shrink-0">
+        <img src="https://1.bp.blogspot.com/-J_swdZnhkGU/YJt0mkDSydI/AAAAAAAAASY/nuRyK9clgigRH6MLUu8OzHapMtw1SkfkACLcBGAsYHQ/s0/logo-dinas-pendidikan-jombang.png" 
+             alt="Logo Dinas Jombang" 
+             class="max-h-full max-w-full object-contain"
+             onerror="this.src='https://placehold.co/36?text=Jombang'"/>
+      </div>
+      
+      <div class="leading-none">
+        <div class="flex items-center space-x-1.5">
+          <span class="text-sm font-extrabold text-slate-900 tracking-tight">Folderku</span>
+          <span class="bg-slate-900 text-cyan-300 text-[9px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-widest">v5.5 Info</span>
+        </div>
+        <h1 class="text-[10px] font-bold text-slate-800 tracking-tight mt-0.5">Dinas Pendidikan Dan Kebudayaan</h1>
+        <p class="text-[8px] font-semibold text-slate-700 uppercase tracking-wider">Kabupaten Jombang</p>
+      </div>
+    </div>
+
+    <a href="https://docs.google.com/spreadsheets/d/1Z7EZ-7rpiAZWli089x79qootlsDKR0MPGDgSOrYt-gw/edit?gid=0#gid=0" 
+       target="_blank" 
+       title="Buka Google Spreadsheet Aktif"
+       class="flex items-center space-x-2 bg-white/40 hover:bg-white/70 border border-white/50 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 transition-all duration-200 hover:shadow-md backdrop-blur-md group active:scale-95">
+      <div class="text-right leading-tight hidden sm:block">
+        <span class="block text-[8px] text-slate-700 font-extrabold uppercase tracking-wider">Spreadsheet</span>
+        <span class="block text-[10px] font-bold text-slate-900">Buka Sheet <i class="fa-solid fa-up-right-from-square text-[8px] ml-0.5"></i></span>
+      </div>
+      <div class="bg-slate-800 text-white p-1.5 rounded-lg flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+        <i class="fa-solid fa-file-excel text-[11px] text-emerald-400"></i>
+      </div>
+    </a>
+  </header>
+
+  <!-- NAVIGATION TAB MENU (3 TAB UTAMA) -->
+  <nav class="bg-white border-b border-slate-200 px-3 py-1.5 flex items-center space-x-1 overflow-x-auto text-xs font-semibold shrink-0 shadow-xs">
+    <button id="btnTab1" onclick="gantiTab('tabCreator')"
+            class="tab-btn active-tab px-3 py-1.5 rounded-xl flex items-center space-x-1.5 text-blue-600 bg-blue-50 border border-blue-200/80 transition-all font-bold">
+      <i class="fa-solid fa-folder-plus text-xs"></i>
+      <span>Pembuat Folder</span>
+    </button>
+
+    <button id="btnTab2" onclick="gantiTab('tabInfo')"
+            class="tab-btn px-3 py-1.5 rounded-xl flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 transition-all">
+      <i class="fa-solid fa-chart-pie text-xs text-amber-500"></i>
+      <span>Sistem Informasi</span>
+    </button>
+
+    <button id="btnTab3" onclick="gantiTab('tabTree')"
+            class="tab-btn px-3 py-1.5 rounded-xl flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 transition-all">
+      <i class="fa-solid fa-sitemap text-xs text-indigo-500"></i>
+      <span>Pohon Folder</span>
+    </button>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow overflow-y-auto p-4 space-y-4">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: PEMBUAT FOLDER 5 LAPISAN (GENERATOR) -->
+    <!-- ========================================== -->
+    <section id="tabCreator" class="space-y-3.5">
+      
+      <!-- Pilihan Arah Data -->
+      <div class="space-y-1.5">
+        <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+          <i class="fa-solid fa-compass text-blue-500 mr-1"></i> Mode Pembacaan Data Spreadsheet
+        </label>
+        
+        <div class="bg-slate-200/70 p-1 rounded-2xl grid grid-cols-2 gap-1 relative">
+          <button id="tabKolom" onclick="pilihArah('kolom')"
+                  class="tab-transition py-2 text-xs font-bold rounded-xl flex items-center justify-center space-x-2 z-10 bg-white text-slate-900 shadow-sm border border-slate-200">
+            <i class="fa-solid fa-arrows-up-down text-blue-500"></i>
+            <span>Kolom Bertingkat (A-E)</span>
+          </button>
+          <button id="tabBaris" onclick="pilihArah('baris')"
+                  class="tab-transition py-2 text-xs font-bold rounded-xl flex items-center justify-center space-x-2 z-10 text-slate-600 hover:text-slate-900">
+            <i class="fa-solid fa-arrows-left-right text-slate-400"></i>
+            <span>Baris Bertingkat (1-5)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Info Box Dinamis -->
+      <div id="infoBox" class="bg-blue-50 border border-blue-200/80 rounded-xl p-3 flex items-start space-x-2.5 text-xs text-blue-900 shadow-2xs">
+        <i class="fa-solid fa-circle-info text-base text-blue-500 mt-0.5 shrink-0"></i>
+        <div id="infoText" class="text-[11px] leading-relaxed">
+          Membaca vertikal 5 Lapisan: <strong class="text-blue-950 font-bold">Kolom A (Lapis 1)</strong> sampai <strong class="text-blue-950 font-bold">Kolom E (Lapis 5)</strong>. Sangat cocok jika daftar nama folder memanjang ke bawah per baris.
+        </div>
+      </div>
+
+      <!-- Input ID Folder Google Drive -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between items-center">
+          <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+            <i class="fa-solid fa-folder-tree text-blue-500 mr-1"></i> ID Folder Induk (Root Drive)
+          </label>
+          <button onclick="tempelkanContohId()" class="text-[10px] text-blue-600 hover:underline font-semibold">
+            <i class="fa-solid fa-paste mr-0.5"></i> Gunakan ID Tersimpan
+          </button>
+        </div>
+        
+        <div class="relative">
+          <input type="text" id="folderId" 
+                 placeholder="Contoh: 1a2b3c4d5e6f7g8h9i..." 
+                 class="w-full pl-3.5 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all shadow-2xs" />
+          <button onclick="clearFolderInput()" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 text-xs">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <p class="text-[9.5px] text-slate-400 flex items-center space-x-1">
+          <i class="fa-solid fa-shield-halved text-emerald-500"></i>
+          <span>Sistem akan otomatis menghubungkan subfolder tanpa duplikasi folder.</span>
+        </p>
+      </div>
+
+      <!-- Visual Preview Lapisan Folder -->
+      <div class="p-3.5 bg-slate-100/80 rounded-xl border border-slate-200/90 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="block font-bold text-slate-600 uppercase tracking-wider text-[9px]">
+            <i class="fa-solid fa-layer-group text-amber-500 mr-1"></i> Simulasi Struktur 5 Lapisan:
+          </span>
+          <span class="bg-white text-slate-600 text-[9px] font-bold px-2 py-0.5 rounded-md border border-slate-200 shadow-2xs">Max Depth: 5</span>
+        </div>
+        
+        <div class="space-y-1.5 ml-1 pt-1" id="visualStruktur">
+          <div class="flex items-center space-x-2 text-slate-800 font-semibold">
+            <i class="fa-solid fa-folder text-yellow-500 text-sm"></i>
+            <span class="text-[11px]" id="labelLapis1">[Kolom A] Folder Utama (Lapis 1)</span>
+          </div>
+          <div class="flex items-center space-x-2 text-slate-700 ml-4 border-l-2 border-slate-300 pl-3">
+            <i class="fa-solid fa-folder-open text-amber-500 text-sm"></i>
+            <span class="text-[11px]" id="labelLapis2">[Kolom B] Sub-Folder (Lapis 2)</span>
+          </div>
+          <div class="flex items-center space-x-2 text-slate-600 ml-8 border-l-2 border-slate-300 pl-3">
+            <i class="fa-solid fa-folder-minus text-orange-400 text-sm"></i>
+            <span class="text-[11px]" id="labelLapis3">[Kolom C] Sub-Sub-Folder (Lapis 3)</span>
+          </div>
+          <div class="flex items-center space-x-2 text-slate-500 ml-12 border-l-2 border-slate-300 pl-3">
+            <i class="fa-solid fa-folder-tree text-red-400 text-sm"></i>
+            <span class="text-[11px]" id="labelLapis4">[Kolom D] Sub-Folder Lapis 4</span>
+          </div>
+          <div class="flex items-center space-x-2 text-slate-400 ml-16 border-l-2 border-slate-300 pl-3">
+            <i class="fa-solid fa-square-plus text-cyan-500 text-sm"></i>
+            <span class="italic text-[11px]" id="labelLapis5">[Kolom E] Sub-Folder Lapis 5</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panduan Skema 1 Folder ke Banyak Subfolder -->
+      <div class="bg-amber-50/80 border border-amber-200/90 rounded-xl p-3 text-xs space-y-2">
+        <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('skemaGuide').classList.toggle('hidden')">
+          <span class="font-extrabold text-amber-950 flex items-center space-x-1.5 text-[11px]">
+            <i class="fa-solid fa-lightbulb text-amber-500"></i>
+            <span>Cara Buat 1 Subfolder Memiliki Banyak Subfolder</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-amber-700 text-[10px]"></i>
+        </div>
+
+        <div id="skemaGuide" class="hidden space-y-2 pt-1 border-t border-amber-200/60 text-[10.5px] text-amber-900 leading-relaxed">
+          <p>Untuk membuat 1 induk folder yang memiliki banyak anak folder di dalamnya, susun baris spreadsheet seperti ini:</p>
+          <div class="bg-white/90 p-2 rounded-lg border border-amber-200 font-mono text-[9.5px] overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-700">
+                  <th class="p-1">Kolom A (Lapis 1)</th>
+                  <th class="p-1">Kolom B (Lapis 2)</th>
+                  <th class="p-1">Kolom C (Lapis 3)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-slate-100">
+                  <td class="p-1 font-bold text-blue-600">Dinas Pendidikan</td>
+                  <td class="p-1 font-bold text-amber-600">Bidang SD</td>
+                  <td class="p-1">Seksi Kurikulum</td>
+                </tr>
+                <tr class="border-b border-slate-100">
+                  <td class="p-1 text-slate-400 italic">(Dinas Pendidikan)</td>
+                  <td class="p-1 text-slate-400 italic">(Bidang SD)</td>
+                  <td class="p-1">Seksi Kelembagaan</td>
+                </tr>
+                <tr>
+                  <td class="p-1 text-slate-400 italic">(Dinas Pendidikan)</td>
+                  <td class="p-1 text-slate-400 italic">(Bidang SD)</td>
+                  <td class="p-1">Seksi Sarpras</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[9.5px] text-amber-800">
+            <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>
+            <strong>Auto-Inherit Cerdas:</strong> Kolom A & B di baris ke-2 dan ke-3 boleh dikosongkan. Sistem akan otomatis menyambungkannya ke folder <strong>Bidang SD</strong> di atasnya.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: SISTEM INFORMASI & ANALISIS DRIVE   -->
+    <!-- ========================================== -->
+    <section id="tabInfo" class="hidden space-y-3.5">
+      
+      <!-- Card Tombol Pindai Google Drive -->
+      <div class="bg-gradient-to-br from-amber-50 to-orange-50/60 p-3.5 rounded-2xl border border-amber-200/80 space-y-3 shadow-2xs">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xs font-extrabold text-amber-950">Analisis & Pemindaian Drive</h2>
+            <p class="text-[10px] text-amber-800">Hitung total folder, file, dan ukuran disk di Google Drive.</p>
+          </div>
+          <button id="btnScanDrive" onclick="mulaiHitungDanAnalisisDrive()"
+                  class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs rounded-xl shadow transition-all active:scale-95 flex items-center space-x-1.5">
+            <i id="iconScan" class="fa-solid fa-magnifying-glass-chart"></i>
+            <span id="textScan">Pindai Drive Sekarang</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Statistik Grid 4 Kolom -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
+          <div class="flex items-center justify-between text-slate-400 text-xs">
+            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-500">Total Folder</span>
+            <i class="fa-solid fa-folder text-amber-500"></i>
+          </div>
+          <div id="statTotalFolder" class="text-lg font-black text-slate-900">0</div>
+          <div id="statSubfolderInfo" class="text-[9px] text-slate-400 truncate">Belum Dipindai</div>
+        </div>
+
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
+          <div class="flex items-center justify-between text-slate-400 text-xs">
+            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-500">Total File</span>
+            <i class="fa-solid fa-file text-blue-500"></i>
+          </div>
+          <div id="statTotalFile" class="text-lg font-black text-slate-900">0</div>
+          <div class="text-[9px] text-slate-400">File Tersimpan</div>
+        </div>
+
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
+          <div class="flex items-center justify-between text-slate-400 text-xs">
+            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-500">Ukuran Penyimpanan</span>
+            <i class="fa-solid fa-hard-drive text-emerald-500"></i>
+          </div>
+          <div id="statTotalSize" class="text-lg font-black text-slate-900">0 KB</div>
+          <div class="text-[9px] text-slate-400">Kapasitas Disk Digunakan</div>
+        </div>
+
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
+          <div class="flex items-center justify-between text-slate-400 text-xs">
+            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-500">Maks Kedalaman</span>
+            <i class="fa-solid fa-bars-staggered text-purple-500"></i>
+          </div>
+          <div id="statMaxDepth" class="text-lg font-black text-slate-900">1 Lapis</div>
+          <div class="text-[9px] text-slate-400">Tingkat Hirarki Folder</div>
+        </div>
+      </div>
+
+      <!-- Rincian Jumlah Folder Per Lapisan -->
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs space-y-2.5">
+        <h3 class="text-[10px] font-extrabold text-slate-700 uppercase tracking-wider">
+          <i class="fa-solid fa-chart-column text-blue-500 mr-1"></i> Rincian Folder Per Lapisan
+        </h3>
+
+        <div class="space-y-2 text-xs">
+          <!-- Lapisan 1 -->
+          <div>
+            <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1">
+              <span>Lapis 1 (Folder Utama)</span>
+              <span id="cntLapis1">0 folder</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div id="barLapis1" class="bg-blue-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Lapisan 2 -->
+          <div>
+            <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1">
+              <span>Lapis 2 (Sub-Folder)</span>
+              <span id="cntLapis2">0 folder</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div id="barLapis2" class="bg-amber-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Lapisan 3 -->
+          <div>
+            <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1">
+              <span>Lapis 3 (Sub-Sub-Folder)</span>
+              <span id="cntLapis3">0 folder</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div id="barLapis3" class="bg-orange-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Lapisan 4 -->
+          <div>
+            <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1">
+              <span>Lapis 4</span>
+              <span id="cntLapis4">0 folder</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div id="barLapis4" class="bg-red-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Lapisan 5 -->
+          <div>
+            <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1">
+              <span>Lapis 5</span>
+              <span id="cntLapis5">0 folder</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div id="barLapis5" class="bg-cyan-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fitur Tarik / Ekspor Struktur Folder Ke Spreadsheet -->
+      <div class="bg-indigo-50/70 p-3.5 rounded-2xl border border-indigo-200/80 space-y-2">
+        <h3 class="text-xs font-extrabold text-indigo-950 flex items-center space-x-1.5">
+          <i class="fa-solid fa-file-export text-indigo-600"></i>
+          <span>Ekspor Hierarki Ke Google Spreadsheet</span>
+        </h3>
+        <p class="text-[10px] text-indigo-800 leading-relaxed">
+          Tarik struktur seluruh folder yang ada di Google Drive dan tuliskan otomatis ke dalam sheet kustom <strong class="text-indigo-950">"Tarik_Folder_Data"</strong>.
+        </p>
+        
+        <button id="btnTarikSheet" onclick="mulaiTarikStrukturKeSheet()" 
+                class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow transition-all active:scale-95 flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+          <span>Ekspor Hierarki Ke Spreadsheet Sekarang</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: POHON STRUKTUR FOLDER (TREE VIEW)  -->
+    <!-- ========================================== -->
+    <section id="tabTree" class="hidden space-y-3.5">
+      
+      <!-- Filter & Pencarian Folder -->
+      <div class="flex items-center space-x-2">
+        <div class="relative flex-grow">
+          <input type="text" id="treeSearchInput" onkeyup="filterFolderTree()" 
+                 placeholder="Cari nama folder..." 
+                 class="w-full pl-8 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-indigo-500 shadow-2xs" />
+          <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-xs"></i>
+        </div>
+
+        <button onclick="expandAllTreeNodes()" title="Buka Semua" class="p-2 bg-white border border-slate-200 rounded-xl hover:bg-slate-100 text-slate-600 text-xs shadow-2xs">
+          <i class="fa-solid fa-folder-open"></i>
+        </button>
+        <button onclick="collapseAllTreeNodes()" title="Tutup Semua" class="p-2 bg-white border border-slate-200 rounded-xl hover:bg-slate-100 text-slate-600 text-xs shadow-2xs">
+          <i class="fa-solid fa-folder"></i>
+        </button>
+      </div>
+
+      <!-- Container Inspector Pohon Folder -->
+      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs min-h-[280px] max-h-[380px] overflow-y-auto">
+        <div id="treeContainer" class="text-xs text-slate-700 space-y-1">
+          <div class="text-center py-10 text-slate-400 space-y-2">
+            <i class="fa-solid fa-sitemap text-3xl text-slate-300"></i>
+            <p class="text-[11px]">Belum ada data pohon folder.<br>Silakan jalankan pemindaian di Tab <strong>"Sistem Informasi"</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER & TOMBOL AKSI -->
+  <footer class="p-3.5 bg-white border-t border-slate-200 flex items-center justify-between shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.03)] z-10">
+    <button onclick="google.script.host.close()" class="px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-slate-700 transition-colors">
+      Tutup
+    </button>
+    
+    <button id="btnSubmit" onclick="mulaiBuatFolder5Lapisan()" 
+            class="flex items-center space-x-2 px-5 py-2.5 bg-custom-gradient text-slate-900 font-extrabold text-xs rounded-xl shadow-md hover:shadow-lg active:scale-95 transition-all">
+      <span id="btnText">Proses Buat Folder</span>
+      <i id="btnIcon" class="fa-solid fa-circle-chevron-right text-xs"></i>
+    </button>
+  </footer>
+
+  <!-- POP-UP MODAL NOTIFIKASI -->
+  <div id="popupModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs hidden transition-all duration-300">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xs w-full overflow-hidden transform scale-95 transition-all duration-300 border border-slate-100">
+      
+      <div id="modalHeaderBg" class="p-3.5 bg-emerald-500 text-white flex items-center space-x-3">
+        <div class="bg-white/20 p-2 rounded-xl backdrop-blur-sm">
+          <i id="modalIcon" class="fa-solid fa-circle-check text-base"></i>
+        </div>
+        <div>
+          <h3 id="modalTitle" class="font-extrabold text-xs leading-snug">Notifikasi Sistem</h3>
+          <p class="text-[9px] text-white/80 font-medium">Dinas Pendidikan Kab. Jombang</p>
+        </div>
+      </div>
+      
+      <div class="p-4 space-y-3 text-xs text-slate-600">
+        <div id="modalContent" class="space-y-2">
+          <!-- Isi Pesan Dinamis -->
+        </div>
+      </div>
+      
+      <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button onclick="tutupPopup()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-extrabold rounded-xl shadow transition-all active:scale-95">
+          Tutup
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT FRONTEND LOGIC -->
+  <script>
+    let arahTerpilih = 'kolom';
+    let cachedAnalytics = null;
+
+    // Menangani Pergantian Tab Menu
+    function gantiTab(tabId) {
+      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = "tab-btn px-3 py-1.5 rounded-xl flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 transition-all";
+      });
+
+      const btnSubmit = document.getElementById('btnSubmit');
+
+      if (tabId === 'tabCreator') {
+        document.getElementById('btnTab1').className = "tab-btn active-tab px-3 py-1.5 rounded-xl flex items-center space-x-1.5 text-blue-600 bg-blue-50 border border-blue-200/80 transition-all font-bold";
+        btnSubmit.style.display = "flex";
+      } else if (tabId === 'tabInfo') {
+        document.getElementById('btnTab2').className = "tab-btn active-tab px-3 py-1.5 rounded-xl flex items-center space-x-1.5 text-amber-600 bg-amber-50 border border-amber-200/80 transition-all font-bold";
+        btnSubmit.style.display = "none";
+      } else if (tabId === 'tabTree') {
+        document.getElementById('btnTab3').className = "tab-btn active-tab px-3 py-1.5 rounded-xl flex items-center space-x-1.5 text-indigo-600 bg-indigo-50 border border-indigo-200/80 transition-all font-bold";
+        btnSubmit.style.display = "none";
+      }
+    }
+
+    function pilihArah(arah) {
+      arahTerpilih = arah;
+      const tabKolom = document.getElementById('tabKolom');
+      const tabBaris = document.getElementById('tabBaris');
+      const infoText = document.getElementById('infoText');
+      
+      const labelLapis1 = document.getElementById('labelLapis1');
+      const labelLapis2 = document.getElementById('labelLapis2');
+      const labelLapis3 = document.getElementById('labelLapis3');
+      const labelLapis4 = document.getElementById('labelLapis4');
+      const labelLapis5 = document.getElementById('labelLapis5');
+
+      if (arah === 'kolom') {
+        tabKolom.className = "tab-transition py-2 text-xs font-bold rounded-xl flex items-center justify-center space-x-2 z-10 bg-white text-slate-900 shadow-sm border border-slate-200";
+        tabBaris.className = "tab-transition py-2 text-xs font-bold rounded-xl flex items-center justify-center space-x-2 z-10 text-slate-600 hover:text-slate-900";
+        infoText.innerHTML = `Membaca vertikal 5 Lapisan: <strong class="text-blue-950 font-bold">Kolom A</strong> sampai <strong class="text-blue-950 font-bold">Kolom E</strong>. Sangat disarankan jika data memanjang ke bawah.`;
+        
+        labelLapis1.innerText = "[Kolom A] Folder Utama (Lapis 1)";
+        labelLapis2.innerText = "[Kolom B] Sub-Folder (Lapis 2)";
+        labelLapis3.innerText = "[Kolom C] Sub-Sub-Folder (Lapis 3)";
+        labelLapis4.innerText = "[Kolom D] Sub-Folder Lapis 4";
+        labelLapis5.innerText = "[Kolom E] Sub-Folder Lapis 5";
+      } else {
+        tabBaris.className = "tab-transition py-2 text-xs font-bold rounded-xl flex items-center justify-center space-x-2 z-10 bg-white text-slate-900 shadow-sm border border-slate-200";
+        tabKolom.className = "tab-transition py-2 text-xs font-bold rounded-xl flex items-center justify-center space-x-2 z-10 text-slate-600 hover:text-slate-900";
+        infoText.innerHTML = `Membaca horizontal 5 Lapisan: <strong class="text-blue-950 font-bold">Baris 1</strong> sampai <strong class="text-blue-950 font-bold">Baris 5</strong>. Setiap kolom dibaca sebagai satu jalur hierarki.`;
+        
+        labelLapis1.innerText = "[Baris 1] Folder Utama (Lapis 1)";
+        labelLapis2.innerText = "[Baris 2] Sub-Folder (Lapis 2)";
+        labelLapis3.innerText = "[Baris 3] Sub-Sub-Folder (Lapis 3)";
+        labelLapis4.innerText = "[Baris 4] Sub-Folder Lapis 4";
+        labelLapis5.innerText = "[Baris 5] Sub-Folder Lapis 5";
+      }
+    }
+
+    function clearFolderInput() {
+      document.getElementById('folderId').value = "";
+    }
+
+    function tempelkanContohId() {
+      document.getElementById('folderId').value = "1Z7EZ-7rpiAZWli089x79qootlsDKR0MPGDgSOrYt-gw";
+    }
+
+    function mulaiBuatFolder5Lapisan() {
+      const folderId = document.getElementById('folderId').value;
+      const btnSubmit = document.getElementById('btnSubmit');
+      const btnText = document.getElementById('btnText');
+      const btnIcon = document.getElementById('btnIcon');
+
+      if (!folderId || folderId.trim() === "") {
+        tampilkanPopup('error', `
+          <p class="font-extrabold text-rose-700 mb-0.5">ID Folder Kosong</p>
+          <p class="text-[11px] text-slate-500 leading-relaxed">Mohon masukkan ID Folder Drive tujuan Anda sebelum melanjutkan.</p>
+        `);
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      btnSubmit.classList.add('opacity-75', 'cursor-not-allowed');
+      btnText.innerText = "Membuat 5 Lapisan...";
+      btnIcon.className = "fa-solid fa-circle-notch fa-spin text-xs";
+
+      google.script.run
+        .withSuccessHandler(function(response) {
+          const statusHTML = `
+            <p class="font-bold text-emerald-600 text-center text-[13px] mb-1">Struktur 5 Lapisan Selesai!</p>
+            
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 space-y-1">
+              <p class="text-[10px] text-slate-400 uppercase font-semibold">Folder Root Target</p>
+              <a href="${response.parentUrl}" target="_blank" class="text-blue-600 font-bold hover:underline block truncate">
+                ${response.parentName} <i class="fa-solid fa-up-right-from-square text-[8px]"></i>
+              </a>
+            </div>
+
+            <p class="text-[10px] text-slate-500">
+              Mode <strong>${response.tipeArah === 'kolom' ? 'Kolom Bertingkat' : 'Baris Bertingkat'}</strong> diproses sebanyak <strong class="text-slate-700">${response.totalProcessed} data</strong>.
+            </p>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="bg-emerald-50/70 p-2 rounded-xl text-center border border-emerald-100">
+                <span class="block text-base font-extrabold text-emerald-600">${response.berhasilDibuat}</span>
+                <span class="text-[8px] text-slate-500 uppercase font-semibold">Folder Baru</span>
+              </div>
+              <div class="bg-slate-100/80 p-2 rounded-xl text-center border border-slate-200/60">
+                <span class="block text-base font-extrabold text-slate-500">${response.sudahAda}</span>
+                <span class="text-[8px] text-slate-500 uppercase font-semibold">Sudah Ada</span>
+              </div>
+            </div>
+          `;
+
+          tampilkanPopup('sukses', statusHTML);
+          resetButton();
+        })
+        .withFailureHandler(function(error) {
+          tampilkanPopup('error', `
+            <p class="font-bold text-rose-700 mb-0.5">Kesalahan Sistem</p>
+            <p class="text-[11px] text-slate-500 leading-relaxed">${error.message}</p>
+          `);
+          resetButton();
+        })
+        .prosesPembuatanFolder(folderId, arahTerpilih);
+    }
+
+    function resetButton() {
+      const btnSubmit = document.getElementById('btnSubmit');
+      const btnText = document.getElementById('btnText');
+      const btnIcon = document.getElementById('btnIcon');
+
+      btnSubmit.disabled = false;
+      btnSubmit.classList.remove('opacity-75', 'cursor-not-allowed');
+      btnText.innerText = "Proses Buat Folder";
+      btnIcon.className = "fa-solid fa-circle-chevron-right text-xs";
+    }
+
+    function mulaiHitungDanAnalisisDrive() {
+      const folderId = document.getElementById('folderId').value;
+      const iconScan = document.getElementById('iconScan');
+      const textScan = document.getElementById('textScan');
+      const btnScanDrive = document.getElementById('btnScanDrive');
+
+      if (!folderId || folderId.trim() === "") {
+        tampilkanPopup('error', `
+          <p class="font-extrabold text-rose-700 mb-0.5">ID Folder Kosong</p>
+          <p class="text-[11px] text-slate-500 leading-relaxed">Masukkan ID Folder Drive di Tab "Pembuat Folder" terlebih dahulu.</p>
+        `);
+        return;
+      }
+
+      btnScanDrive.disabled = true;
+      iconScan.className = "fa-solid fa-circle-notch fa-spin";
+      textScan.innerText = "Memindai Drive...";
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          cachedAnalytics = result;
+
+          document.getElementById('statTotalFolder').innerText = result.totalFolder.toLocaleString();
+          document.getElementById('statTotalFile').innerText = result.totalFile.toLocaleString();
+          document.getElementById('statTotalSize').innerText = result.formattedSize;
+          document.getElementById('statMaxDepth').innerText = result.maxDepth + " Lapis";
+          document.getElementById('statSubfolderInfo').innerText = "Di dalam Folder " + result.rootName;
+
+          const total = result.totalFolder || 1;
+          const c = result.countPerLapis;
+
+          document.getElementById('cntLapis1').innerText = c.lapis1 + " folder";
+          document.getElementById('barLapis1').style.width = Math.min(100, (c.lapis1 / total) * 100) + "%";
+
+          document.getElementById('cntLapis2').innerText = c.lapis2 + " folder";
+          document.getElementById('barLapis2').style.width = Math.min(100, (c.lapis2 / total) * 100) + "%";
+
+          document.getElementById('cntLapis3').innerText = c.lapis3 + " folder";
+          document.getElementById('barLapis3').style.width = Math.min(100, (c.lapis3 / total) * 100) + "%";
+
+          document.getElementById('cntLapis4').innerText = c.lapis4 + " folder";
+          document.getElementById('barLapis4').style.width = Math.min(100, (c.lapis4 / total) * 100) + "%";
+
+          document.getElementById('cntLapis5').innerText = c.lapis5 + " folder";
+          document.getElementById('barLapis5').style.width = Math.min(100, (c.lapis5 / total) * 100) + "%";
+
+          renderTreeInspector(result.treeData);
+
+          btnScanDrive.disabled = false;
+          iconScan.className = "fa-solid fa-magnifying-glass-chart";
+          textScan.innerText = "Hitung & Pindai Drive";
+
+          tampilkanPopup('sukses', `
+            <p class="font-extrabold text-emerald-600 text-center mb-1">Pemindaian Drive Berhasil!</p>
+            <p class="text-[11px] text-slate-600 text-center">Ditemukan <strong class="text-slate-900">${result.totalFolder} Folder</strong> dan <strong class="text-slate-900">${result.totalFile} File</strong> (${result.formattedSize}).</p>
+          `);
+        })
+        .withFailureHandler(function(err) {
+          btnScanDrive.disabled = false;
+          iconScan.className = "fa-solid fa-magnifying-glass-chart";
+          textScan.innerText = "Hitung & Pindai Drive";
+
+          tampilkanPopup('error', `
+            <p class="font-extrabold text-rose-700 mb-0.5">Gagal Memindai Drive</p>
+            <p class="text-[11px] text-slate-500">${err.message}</p>
+          `);
+        })
+        .hitungDanAnalisisFolder(folderId);
+    }
+
+    function mulaiTarikStrukturKeSheet() {
+      const folderId = document.getElementById('folderId').value;
+      const btnTarikSheet = document.getElementById('btnTarikSheet');
+
+      if (!folderId || folderId.trim() === "") {
+        tampilkanPopup('error', `
+          <p class="font-extrabold text-rose-700 mb-0.5">ID Folder Kosong</p>
+          <p class="text-[11px] text-slate-500 leading-relaxed">Masukkan ID Folder Drive di Tab Pembuat Folder terlebih dahulu.</p>
+        `);
+        return;
+      }
+
+      btnTarikSheet.disabled = true;
+      btnTarikSheet.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i><span>Mengekspor Ke Sheet...</span>`;
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          btnTarikSheet.disabled = false;
+          btnTarikSheet.innerHTML = `<i class="fa-solid fa-cloud-arrow-down"></i><span>Ekspor Hierarki Ke Spreadsheet Sekarang</span>`;
+
+          tampilkanPopup('sukses', `
+            <p class="font-extrabold text-emerald-600 text-center text-[12px] mb-1">Ekspor Ke Sheet Berhasil!</p>
+            <p class="text-[11px] text-slate-600">Berhasil menulis <strong class="text-emerald-700">${res.totalRowsExtracted} jalur hierarki folder</strong> ke dalam Google Spreadsheet Anda.</p>
+          `);
+        })
+        .withFailureHandler(function(err) {
+          btnTarikSheet.disabled = false;
+          btnTarikSheet.innerHTML = `<i class="fa-solid fa-cloud-arrow-down"></i><span>Ekspor Hierarki Ke Spreadsheet Sekarang</span>`;
+
+          tampilkanPopup('error', `
+            <p class="font-extrabold text-rose-700 mb-0.5">Ekspor Gagal</p>
+            <p class="text-[11px] text-slate-500">${err.message}</p>
+          `);
+        })
+        .tarikStrukturKeSheet(folderId, arahTerpilih);
+    }
+
+    function renderTreeInspector(node) {
+      const treeContainer = document.getElementById('treeContainer');
+      treeContainer.innerHTML = createTreeNodeHTML(node, true);
+    }
+
+    function createTreeNodeHTML(node, isRoot = false) {
+      const hasChildren = node.children && node.children.length > 0;
+      const folderIcon = isRoot ? 'fa-folder-tree text-indigo-500' : 'fa-folder text-amber-500';
+
+      let html = `
+        <div class="tree-node space-y-1 ml-2 my-1">
+          <div class="flex items-center justify-between p-1.5 rounded-lg hover:bg-slate-100 transition-colors border border-transparent hover:border-slate-200">
+            <div class="flex items-center space-x-2 text-xs truncate mr-2">
+              ${hasChildren ? `<i class="fa-solid fa-chevron-down text-[9px] text-slate-400 cursor-pointer toggle-tree" onclick="toggleNode(this)"></i>` : `<span class="w-2.5"></span>`}
+              <i class="fa-solid ${folderIcon} text-sm"></i>
+              <span class="font-extrabold text-slate-800 text-[11px] truncate">${node.name}</span>
+            </div>
+
+            <div class="flex items-center space-x-1.5 shrink-0">
+              <span class="text-[9px] bg-slate-100 text-slate-600 font-semibold px-1.5 py-0.5 rounded-md border border-slate-200">
+                ${node.fileCount || 0} file
+              </span>
+              <a href="${node.url}" target="_blank" class="text-blue-500 hover:text-blue-700 text-xs px-1" title="Buka Drive">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+      `;
+
+      if (hasChildren) {
+        html += `<div class="children-container pl-3 border-l-2 border-slate-200 space-y-1 ml-2">`;
+        node.children.forEach(child => {
+          html += createTreeNodeHTML(child, false);
+        });
+        html += `</div>`;
+      }
+
+      html += `</div>`;
+      return html;
+    }
+
+    function toggleNode(iconElem) {
+      const childrenDiv = iconElem.parentElement.parentElement.nextElementSibling;
+      if (childrenDiv && childrenDiv.classList.contains('children-container')) {
+        childrenDiv.classList.toggle('hidden');
+        if (childrenDiv.classList.contains('hidden')) {
+          iconElem.className = "fa-solid fa-chevron-right text-[9px] text-slate-400 cursor-pointer toggle-tree";
+        } else {
+          iconElem.className = "fa-solid fa-chevron-down text-[9px] text-slate-400 cursor-pointer toggle-tree";
+        }
+      }
+    }
+
+    function expandAllTreeNodes() {
+      document.querySelectorAll('#treeContainer .children-container').forEach(el => el.classList.remove('hidden'));
+      document.querySelectorAll('#treeContainer .toggle-tree').forEach(el => el.className = "fa-solid fa-chevron-down text-[9px] text-slate-400 cursor-pointer toggle-tree");
+    }
+
+    function collapseAllTreeNodes() {
+      document.querySelectorAll('#treeContainer .children-container').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('#treeContainer .toggle-tree').forEach(el => el.className = "fa-solid fa-chevron-right text-[9px] text-slate-400 cursor-pointer toggle-tree");
+    }
+
+    function filterFolderTree() {
+      const q = document.getElementById('treeSearchInput').value.toLowerCase();
+      document.querySelectorAll('.tree-node').forEach(node => {
+        const text = node.innerText.toLowerCase();
+        if (text.includes(q)) {
+          node.style.display = "block";
+        } else {
+          node.style.display = "none";
+        }
+      });
+    }
+
+    function tampilkanPopup(tipe, kontenHTML) {
+      const modal = document.getElementById('popupModal');
+      const headerBg = document.getElementById('modalHeaderBg');
+      const modalIcon = document.getElementById('modalIcon');
+      const modalContent = document.getElementById('modalContent');
+
+      if (tipe === 'sukses') {
+        headerBg.className = "p-3.5 bg-emerald-500 text-white flex items-center space-x-3";
+        modalIcon.className = "fa-solid fa-circle-check text-base";
+      } else if (tipe === 'error') {
+        headerBg.className = "p-3.5 bg-rose-500 text-white flex items-center space-x-3";
+        modalIcon.className = "fa-solid fa-circle-exclamation text-base";
+      }
+
+      modalContent.innerHTML = kontenHTML;
+
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.add('opacity-100');
+        modal.firstElementChild.classList.remove('scale-95');
+        modal.firstElementChild.classList.add('scale-100');
+      }, 50);
+    }
+
+    function tutupPopup() {
+      const modal = document.getElementById('popupModal');
+      modal.classList.remove('opacity-100');
+      modal.firstElementChild.classList.remove('scale-100');
+      modal.firstElementChild.classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+  </script>
+</body>
+</html>
